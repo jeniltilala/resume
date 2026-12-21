@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>Jenil — Digital Resume</title>
+<style>
+:root{
+  --bg:#080b14;--panel:#101725;--panel2:#0d1320;--text:#edf3ff;
+  --muted:#9ba9bf;--line:rgba(160,185,220,.18);--cyan:#63e6e2;
+  --blue:#6c8cff;--violet:#a78bfa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(ellipse at 15% 0%,rgba(64,105,220,.19),transparent 36%),
+    radial-gradient(ellipse at 100% 28%,rgba(44,206,195,.11),transparent 30%),var(--bg);
+  color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  padding:38px 18px;
+}
+a{color:inherit;text-decoration:none}
+.shell{max-width:1120px;margin:auto}
+.toolbar{display:flex;justify-content:flex-end;gap:10px;margin:0 auto 16px;max-width:1000px}
+.btn{border:1px solid var(--line);background:#121c2d;color:var(--text);padding:10px 16px;
+  border-radius:999px;font-weight:700;cursor:pointer}
+.btn.primary{background:linear-gradient(110deg,var(--cyan),#8ba7ff);color:#07111a;border:0}
+.resume{
+  max-width:1000px;margin:auto;padding:clamp(24px,5vw,64px);
+  border:1px solid rgba(155,190,235,.22);border-radius:26px;
+  background:linear-gradient(145deg,rgba(17,26,43,.97),rgba(8,13,24,.98));
+  box-shadow:0 30px 100px rgba(0,0,0,.42);position:relative;overflow:hidden;
+}
+.resume:before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet))}
+.topline{display:flex;justify-content:space-between;gap:20px;align-items:center;
+  color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+.availability{border:1px solid rgba(99,230,226,.3);border-radius:999px;padding:6px 11px;
+  color:#a9f5ed;letter-spacing:1px;white-space:nowrap}
+.hero{padding:38px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(48px,8vw,82px);line-height:.98;letter-spacing:-4px;margin:14px 0 12px}
+h1 span{background:linear-gradient(100deg,#fff 12%,#9fb9ff 58%,#70eee0);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.headline{font-size:clamp(17px,2vw,21px);color:#c3d0e4;font-weight:500;margin:0 0 18px}
+.summary{max-width:760px;color:var(--muted);font-size:15px}
+.contact{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+.contact span{border:1px solid var(--line);background:rgba(255,255,255,.025);
+  border-radius:9px;padding:7px 11px;color:#c8d4e7;font-size:12px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:38px;padding-top:28px}
+section{margin:0 0 27px}
+.section-title{display:flex;align-items:center;gap:11px;margin:0 0 15px;
+  color:#f4f7ff;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.section-title:before{content:"";width:22px;height:2px;background:var(--cyan)}
+.item{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.item-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.item strong{font-size:15px;color:#f0f5ff}
+.date{font-size:11px;color:var(--cyan);white-space:nowrap;letter-spacing:.6px}
+.meta{font-size:13px;color:#aab8cc;margin-top:2px}
+p{margin:7px 0;color:var(--muted)}
+ul{padding-left:18px;margin:8px 0;color:var(--muted)}
+li{padding:2px 0}
+.skill-group{margin-bottom:16px}
+.skill-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#a7bad4;
+  margin-bottom:8px;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12px;color:#dce8fa;border:1px solid rgba(141,170,215,.2);
+  background:rgba(122,154,208,.07);border-radius:8px;padding:6px 9px}
+.tag.learning{border-color:rgba(99,230,226,.35);color:#a9f5ed}
+.callout{border:1px solid rgba(99,230,226,.23);background:linear-gradient(135deg,rgba(99,230,226,.08),rgba(108,140,255,.06));
+  border-radius:14px;padding:15px}
+.callout strong{display:block;color:#dffdfa;font-size:13px;margin-bottom:5px}
+.callout p{font-size:12px;margin:0}
+.footer{border-top:1px solid var(--line);padding-top:16px;color:#77869d;font-size:11px;
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){body{padding:15px 9px}.resume{border-radius:16px}.grid{grid-template-columns:1fr;gap:0}
+ h1{letter-spacing:-2px}.topline{align-items:flex-start;flex-direction:column}.item-head{display:block}.date{display:block;margin-top:3px}}
+@media print{
+  @page{size:A4;margin:0}
+  body{padding:0;background:#080b14!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .toolbar{display:none}
+  .resume{max-width:none;min-height:297mm;border:0;border-radius:0;box-shadow:none;padding:15mm 16mm}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">Print / Save PDF</button>
+    <button class="btn primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+  </div>
+
+  <main class="resume">
+    <div class="topline">
+      <span>Personal portfolio / Resume</span>
+      <span class="availability">OPEN TO LEARNING & OPPORTUNITIES</span>
+    </div>
+
+    <header class="hero">
+      <div class="eyebrow">B.Tech Student · Class of 2028</div>
+      <h1><span>JENIL</span></h1>
+      <p class="headline">Technology • Problem Solving • Building Practical Skills</p>
+      <p class="summary">
+        Third-year B.Tech student at Parul University, exploring software development
+        and modern technology. Interested in practical projects, understanding how
+        products work, and continuously building a stronger technical foundation.
+        Seeking an opportunity to learn from real-world teams and contribute with
+        curiosity, consistency, and a hands-on mindset.
+      </p>
+      <div class="contact">
+        <span>✉ [Your email]</span>
+        <span>☎ [Your phone]</span>
+        <span>⌖ Gujarat, India</span>
+        <span>in [LinkedIn URL]</span>
+        <span>⌘ [GitHub URL]</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <section>
+          <h2 class="section-title">Education</h2>
+          <div class="item">
+            <div class="item-head">
+              <strong>Bachelor of Technology (B.Tech) – IEP</strong>
+              <span class="date">2024–2028</span>
+            </div>
+            <div class="meta">Parul University · Gujarat, India</div>
+            <p>Currently pursuing third-year coursework.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title">Academic Projects</h2>
+          <div class="item">
+            <div class="item-head"><strong>Exam Hall Seat Allocator</strong><span class="date">COURSEWORK</span></div>
+            <p>Academic web-development exercise focused on an interface for organizing exam-hall seating.</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><strong>Bus Fare Calculator</strong><span class="date">COURSEWORK</span></div>
+            <p>Small web-development exercise that uses user input to calculate a bus fare.</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><strong>College Management System – DFD</strong><span class="date">COURSEWORK</span></div>
+            <p>Created a data-flow diagram to represent processes and information movement in a college management system.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title">Relevant Coursework</h2>
+          <div class="tags">
+            <span class="tag">Data Structures</span>
+            <span class="tag">Discrete Mathematics</span>
+            <span class="tag">Java Programming</span>
+            <span class="tag">Web Development</span>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title">Working Style</h2>
+          <ul>
+            <li>Interested in practical, hands-on problem solving.</li>
+            <li>Open to feedback and learning unfamiliar tools.</li>
+            <li>Focused on developing skills through projects and consistent practice.</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside>
+        <section>
+          <h2 class="section-title">Technical Toolkit</h2>
+          <div class="skill-group">
+            <div class="skill-label">Programming · Foundational</div>
+            <div class="tags">
+              <span class="tag">Java</span><span class="tag">C</span><span class="tag">C++</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">Web · Basic</div>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">Tools</div>
+            <div class="tags">
+              <span class="tag">VS Code</span><span class="tag">Windows</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title">Professional Interests</h2>
+          <div class="tags">
+            <span class="tag learning">Artificial Intelligence</span>
+            <span class="tag learning">Emerging Technology</span>
+            <span class="tag learning">Product Thinking</span>
+            <span class="tag learning">Innovation</span>
+            <span class="tag learning">Technology Strategy</span>
+          </div>
+          <p style="font-size:12px;margin-top:9px">Areas of interest — not claimed professional expertise.</p>
+        </section>
+
+        <section>
+          <h2 class="section-title">Core Strengths</h2>
+          <div class="tags">
+            <span class="tag">Curiosity</span>
+            <span class="tag">Adaptability</span>
+            <span class="tag">Self-learning</span>
+            <span class="tag">Practical mindset</span>
+            <span class="tag">Persistence</span>
+          </div>
+        </section>
+
+        <div class="callout">
+          <strong>Builder mindset</strong>
+          <p>Interested in how technology can solve useful problems and become products people rely on.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer">
+      <span>JENIL · RESUME</span>
+      <span>Designed for digital viewing and A4 PDF export</span>
+    </div>
+  </main>
+</div>
+</body>
+</html>
